@@ -1,0 +1,159 @@
+import React from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+  Image,
+} from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+
+export default function LandingScreen() {
+  const navigation = useNavigation<any>();
+
+  return (
+    <ScrollView contentContainerStyle={styles.container}>
+      <Image
+        source={require('../../../assets/logo.png')}
+        style={styles.logo}
+        resizeMode="contain"
+      />
+
+      <Text style={styles.title}>
+        CANCHA GREMIO
+      </Text>
+
+      <Text style={styles.subtitle}>
+        Reserva canchas, participa en eventos deportivos y administra tus reservas desde cualquier lugar.
+      </Text>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>
+          ⚽ Reserva de Canchas
+        </Text>
+
+        <Text style={styles.cardText}>
+          Encuentra espacios deportivos disponibles y reserva en segundos.
+        </Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>
+          🏆 Eventos Deportivos
+        </Text>
+
+        <Text style={styles.cardText}>
+          Participa en torneos, encuentros deportivos y actividades especiales.
+        </Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>
+          📅 Gestión de Reservas
+        </Text>
+
+        <Text style={styles.cardText}>
+          Consulta tu historial y administra tus reservas fácilmente.
+        </Text>
+      </View>
+
+      <TouchableOpacity
+        style={styles.loginButton}
+        onPress={() => navigation.navigate('Login')}
+      >
+        <Text style={styles.loginText}>
+          Iniciar Sesión
+        </Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.registerButton}
+        onPress={() => navigation.navigate('Register')}
+      >
+        <Text style={styles.registerText}>
+          Crear Cuenta
+        </Text>
+      </TouchableOpacity>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flexGrow: 1,
+    backgroundColor: '#F5F7FA',
+    padding: 25,
+    justifyContent: 'center',
+  },
+
+  logo: {
+    width: 180,
+    height: 180,
+    alignSelf: 'center',
+    marginBottom: 15,
+  },
+
+  title: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    color: '#0D6EFD',
+  },
+
+  subtitle: {
+    fontSize: 16,
+    textAlign: 'center',
+    color: '#555',
+    marginTop: 10,
+    marginBottom: 30,
+  },
+
+  card: {
+    backgroundColor: '#FFFFFF',
+    padding: 20,
+    borderRadius: 15,
+    marginBottom: 15,
+    elevation: 3,
+  },
+
+  cardTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 8,
+  },
+
+  cardText: {
+    color: '#666',
+  },
+
+  loginButton: {
+    backgroundColor: '#0D6EFD',
+    padding: 15,
+    borderRadius: 12,
+    marginTop: 10,
+  },
+
+  loginText: {
+    color: '#FFFFFF',
+    textAlign: 'center',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+
+  registerButton: {
+    borderWidth: 2,
+    borderColor: '#0D6EFD',
+    padding: 15,
+    borderRadius: 12,
+    marginTop: 15,
+    marginBottom: 30,
+  },
+
+  registerText: {
+    color: '#0D6EFD',
+    textAlign: 'center',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+});
