@@ -5,32 +5,97 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  Alert,
+  ScrollView,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+
+import { COLORS } from '../../theme/colors';
+import { signUp } from '../../services/auth.service';
 
 export default function RegisterScreen() {
   const navigation = useNavigation<any>();
 
   const [nombre, setNombre] = useState('');
-  const [correo, setCorreo] = useState('');
+  const [email, setEmail] = useState('');
+  const [telefono, setTelefono] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
 
-  const handleRegister = () => {
-    console.log({
+  const handleRegister = async () => {
+    if (
+      !nombre ||
+      !email ||
+      !telefono ||
+      !password ||
+      !confirmPassword
+    ) {
+      Alert.alert(
+        'Campos incompletos',
+        'Debes completar toda la información.'
+      );
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      Alert.alert(
+        'Error',
+        'Las contraseñas no coinciden.'
+      );
+      return;
+    }
+
+    if (password.length < 6) {
+      Alert.alert(
+        'Contraseña inválida',
+        'La contraseña debe tener al menos 6 caracteres.'
+      );
+      return;
+    }
+
+    const { error } = await signUp(
       nombre,
-      correo,
-      password,
-    });
+      email,
+      password
+    );
+
+    if (error) {
+      Alert.alert(
+        'Error',
+        error.message
+      );
+      return;
+    }
+
+    Alert.alert(
+      'Registro exitoso',
+      'Tu cuenta fue creada correctamente.',
+      [
+        {
+          text: 'Aceptar',
+          onPress: () => navigation.navigate('Login'),
+        },
+      ]
+    );
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Registro</Text>
+    <ScrollView
+      contentContainerStyle={styles.container}
+      showsVerticalScrollIndicator={false}
+    >
+      <Text style={styles.title}>
+        Crear Cuenta
+      </Text>
+
+      <Text style={styles.subtitle}>
+        Bienvenido a Cancha Gremio
+      </Text>
 
       <TextInput
         style={styles.input}
         placeholder="Nombre completo"
-        placeholderTextColor="#7fa889"
+        placeholderTextColor={COLORS.textMuted}
         value={nombre}
         onChangeText={setNombre}
       />
@@ -38,19 +103,38 @@ export default function RegisterScreen() {
       <TextInput
         style={styles.input}
         placeholder="Correo electrónico"
-        placeholderTextColor="#7fa889"
-        value={correo}
-        onChangeText={setCorreo}
+        placeholderTextColor={COLORS.textMuted}
+        value={email}
+        onChangeText={setEmail}
         autoCapitalize="none"
+        keyboardType="email-address"
+      />
+
+      <TextInput
+        style={styles.input}
+        placeholder="Teléfono"
+        placeholderTextColor={COLORS.textMuted}
+        value={telefono}
+        onChangeText={setTelefono}
+        keyboardType="phone-pad"
       />
 
       <TextInput
         style={styles.input}
         placeholder="Contraseña"
-        placeholderTextColor="#7fa889"
+        placeholderTextColor={COLORS.textMuted}
+        secureTextEntry
         value={password}
         onChangeText={setPassword}
+      />
+
+      <TextInput
+        style={styles.input}
+        placeholder="Confirmar contraseña"
+        placeholderTextColor={COLORS.textMuted}
         secureTextEntry
+        value={confirmPassword}
+        onChangeText={setConfirmPassword}
       />
 
       <TouchableOpacity
@@ -66,65 +150,65 @@ export default function RegisterScreen() {
         onPress={() => navigation.navigate('Login')}
       >
         <Text style={styles.link}>
-          ¿Ya tienes cuenta? Inicia sesión
+          ¿Ya tienes una cuenta? Inicia sesión
         </Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
     justifyContent: 'center',
     padding: 24,
-    backgroundColor: '#080c0a',
+    backgroundColor: COLORS.background,
   },
 
   title: {
-    fontSize: 30,
+    fontSize: 34,
     fontWeight: 'bold',
     textAlign: 'center',
-    marginBottom: 30,
-    color: '#e8f5ec',
+    color: COLORS.neon,
+    marginBottom: 10,
+    letterSpacing: 2,
+  },
+
+  subtitle: {
+    textAlign: 'center',
+    color: COLORS.textMuted,
+    fontSize: 16,
+    marginBottom: 35,
   },
 
   input: {
-    backgroundColor: '#111a13',
-    color: '#e8f5ec',
+    backgroundColor: COLORS.backgroundCard,
+    color: COLORS.text,
     borderWidth: 1,
-    borderColor: 'rgba(74, 222, 128, 0.25)',
-    borderRadius: 10,
+    borderColor: COLORS.borderMedium,
+    borderRadius: 12,
     padding: 15,
     marginBottom: 15,
   },
 
   button: {
-    backgroundColor: '#4ade80',
-    padding: 15,
-    borderRadius: 10,
+    backgroundColor: COLORS.neon,
+    padding: 16,
+    borderRadius: 12,
     marginTop: 10,
-    shadowColor: '#4ade80',
-    shadowOffset: {
-      width: 0,
-      height: 0,
-    },
-    shadowOpacity: 0.6,
-    shadowRadius: 12,
-    elevation: 8,
   },
 
   buttonText: {
-    color: '#080c0a',
     textAlign: 'center',
+    color: COLORS.background,
     fontWeight: 'bold',
     fontSize: 16,
   },
 
   link: {
-    marginTop: 20,
     textAlign: 'center',
-    color: '#a3e635',
-    fontWeight: '600',
+    color: COLORS.neon,
+    marginTop: 20,
+    fontSize: 14,
   },
 });

@@ -5,9 +5,12 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  Alert,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+
 import { COLORS } from '../../theme/colors';
+import { signIn } from '../../services/auth.service';
 
 export default function LoginScreen() {
   const navigation = useNavigation<any>();
@@ -15,8 +18,31 @@ export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleLogin = () => {
-    navigation.navigate('ClientTabs');
+  const handleLogin = async () => {
+    if (!email || !password) {
+      Alert.alert(
+        'Error',
+        'Debes completar todos los campos'
+      );
+      return;
+    }
+
+    const { data, error } = await signIn(
+      email,
+      password
+    );
+
+    if (error) {
+      Alert.alert(
+        'Error',
+        'Correo o contraseña incorrectos'
+      );
+      return;
+    }
+
+    if (data.user) {
+      navigation.navigate('ClientTabs');
+    }
   };
 
   return (
@@ -58,7 +84,9 @@ export default function LoginScreen() {
       </TouchableOpacity>
 
       <TouchableOpacity
-        onPress={() => navigation.navigate('ForgotPassword')}
+        onPress={() =>
+          navigation.navigate('ForgotPassword')
+        }
       >
         <Text style={styles.link}>
           ¿Olvidaste tu contraseña?
@@ -66,7 +94,9 @@ export default function LoginScreen() {
       </TouchableOpacity>
 
       <TouchableOpacity
-        onPress={() => navigation.navigate('Register')}
+        onPress={() =>
+          navigation.navigate('Register')
+        }
       >
         <Text style={styles.link}>
           ¿No tienes cuenta? Regístrate
